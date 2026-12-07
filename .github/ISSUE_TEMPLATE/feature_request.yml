@@ -1,0 +1,29 @@
+name: Feature request
+description: Propose a focused improvement or compatibility target.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user or developer problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence
+      description: Link documentation, format observations, or source-level evidence.
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and risks
+      description: Identify affected modules, compatibility risks, and alternatives.
+

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Values the UI needs that are not in the package's readable data. The style sheet and the fwui
+  documents name palette colours (COLOR_*) and font aliases ($FontN), but the tables that define
+  them are in the missing executable or in encrypted archives. These are substitutes, kept outside
+  the engine so they never pass for package data. Replace them when the real tables are found.
+  Sources:
+    font aliases: the boot tool's Settings screens ($Font11 titles, $Font12 body text)
+    colours: measured from recordings (the boot tool's Settings screens, and the PS5 gameplay
+             video for the HUD help box); approximate.
+  Colours with no entry are not drawn, and the log names their hash once.
+-->
+<UiSubstitutes>
+  <Fonts>
+    <Font alias="$Font11" face="Title"/>
+    <Font alias="$Font12" face="Body"/>
+    <!-- BUTTON_PROMPT_TEXT_*: the prompt bar labels, condensed in the boot-flow footage. -->
+    <Font alias="$Font16" face="Title"/>
+  </Fonts>
+  <Palette>
+    <Color name="COLOR_TEXT_LIGHT_EMPHASIS_XHIGH" rgb="255,255,255"/>
+    <Color name="COLOR_TEXT_LIGHT_EMPHASIS_HIGH" rgb="255,255,255"/>
+    <Color name="COLOR_DUSTY_NEON_GRADIENT_1" rgb="61,38,76"/>
+    <Color name="COLOR_DUSTY_NEON_GRADIENT_2" rgb="75,45,86"/>
+    <Color name="COLOR_DUSTY_NEON_GRADIENT_3" rgb="93,54,99"/>
+    <Color name="COLOR_DUSTY_NEON_GRADIENT_4" rgb="136,73,129"/>
+    <!-- HUD_HELP_BACKGROUND is a gradient from COLOR_BACKGROUND_XDARK (100%) to COLOR_BACKGROUND_DARK (70%). -->
+    <Color name="COLOR_BACKGROUND_XDARK" rgb="14,15,17"/>
+    <Color name="COLOR_BACKGROUND_DARK" rgb="28,30,34"/>
+    <!-- Read directly from the original main_colortable PSIN payload (record hash plus four
+         ABGR colours); the rest of this palette remains explicitly a substitute. -->
+    <Color hash="6E549C9C" rgb="32,32,44"/>
+    <Color hash="8CB4565A" rgb="0,0,0"/>
+    <!-- Measured from the PS5 boot-flow footage (Finish setup and Brightness screens). -->
+    <Color name="COLOR_BACKGROUND_LIGHT" rgb="244,245,247"/>
+    <Color name="COLOR_THEME_ACCENT_PRIMARY" rgb="252,137,176"/>
+    <Color name="COLOR_STROKE_DARK" rgb="24,24,28"/>
+    <Color name="COLOR_STROKE_LIGHT" rgb="240,236,244"/>
+    <Color name="COLOR_WHITE" rgb="255,255,255"/>
+    <!-- Settings toggle switch: the knob (100%) and the off track (30%) (unnamed hash). -->
+    <Color hash="CD0EBBCB" rgb="248,248,250"/>
+    <!-- The selected settings tab's text (on the white tab shard). -->
+    <Color name="COLOR_TEXT_DARK_EMPHASIS_XHIGH" rgb="22,22,26"/>
+    <!-- Dimmed text (MENU_TEXT_NEUTRAL_DISABLED, unselected pips): white at about 63% over the
+         legal screen's purple. -->
+    <Color name="COLOR_TEXT_LIGHT_EMPHASIS_LOW" rgb="255,255,255" alpha="63"/>
+    <!-- BUTTON_PROMPT_TEXT_* outline (unnamed hash). -->
+    <Color hash="767674AD" rgb="20,16,24"/>
+    <!-- MENU_BACKGROUND_FOCUSED_ENABLED (the focused list row) and MENU_TEXT_FOCUSED_ENABLED. -->
+    <Color hash="641B0C3C" rgb="247,248,246"/>
+    <Color hash="B201E8E5" rgb="20,22,22"/>
+    <!-- MENU_BACKGROUND_INFORMATIVE_GRADIENT (Finish setup background, -130 degrees): the stops
+         at 0, 0.15, 0.35, 0.5, 0.65, 0.85 and 1, read off the footage along the gradient. -->
+    <Color hash="EC236CD0" rgb="37,53,86"/>
+    <Color hash="D9E1C84D" rgb="37,53,86"/>
+    <Color hash="7F651359" rgb="37,56,88"/>
+    <Color hash="FF3B9300" rgb="37,63,98"/>
+    <Color hash="352EFEE6" rgb="35,78,110"/>
+    <Color hash="22F95A7B" rgb="35,100,122"/>
+    <Color hash="C8DCA643" rgb="35,110,129"/>
+  </Palette>
+  <NativeViews>
+    <!-- The subtitle container. The package holds the line template
+         (hud/controls/subtitles/subtitle_template) but not the panel the game creates for it.
+         Placement measured from the reference footage: centred, the line's bottom about 100 px
+         above the bottom edge at 1080p. Units are the HUD's 3840 x 2160 design space. -->
+    <View name="subtitles">
+      <rage__fwuiPanel>
+        <LayoutParams>
+          <bottomMargin value="200"/>
+          <maxWidth value="2400"/>
+          <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+          <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+          <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+          <verticalAlignment>VALIGN_BOTTOM</verticalAlignment>
+        </LayoutParams>
+        <BindingSet>
+          <LinkRequests>
+            <Item>
+              <MemberPath><PathType>PATH_LOCAL</PathType><Path>Children</Path></MemberPath>
+              <BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>SubtitleData.Lines</Path></BindingSetup>
+              <Converter type="rage__fwuiUIItemCreatorConversion">
+                <ItemCreator><DefaultType>hud/controls/subtitles/subtitle_template</DefaultType></ItemCreator>
+              </Converter>
+            </Item>
+          </LinkRequests>
+        </BindingSet>
+        <Name>PAN_Subtitles</Name>
+      </rage__fwuiPanel>
+    </View>
+  </NativeViews>
+</UiSubstitutes>

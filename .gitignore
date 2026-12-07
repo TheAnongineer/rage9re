@@ -1,0 +1,35 @@
+# Build and editor output
+/build/
+/out/
+/.vs/
+/.vscode/
+/CMakeUserPresets.json
+/compile_commands.json
+
+# Local executables and debugger artifacts
+/rage9re.exe
+/game_rewrite.exe
+*.ilk
+*.obj
+*.pdb
+
+# Runtime and generated reports
+*.log
+/cache/
+/catalog/
+/screenshots/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# User-supplied game package material
+/package/
+/decrypted/
+*.rpf
+*.xvd
+
+# OS metadata
+.DS_Store
+Thumbs.db
+

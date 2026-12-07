@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Boot screens the package has no UI documents for: the first-boot choices (Navigation
+  Experience, UI Text Size, Subtitles) and the legal notices. They are written here in the
+  package's own fwui form and built only from what the package holds:
+    styles       FULLSCREEN_ALERT_HEADER_TEXT, MENU_TEXT_*, MENU_HEADER, MENU_SUBHEADER_MULTILINE,
+                 HUD_SUBTITLE_TEXT, DUSTY_NEON_RIGHT_TOP_GRADIENT, DIVIDER_THEME_GRADIENT(_CENTRAL)
+    conversions  common_controls+list_item_background(_with_outline), +list_item_text_body_conversion,
+                 +pagination_pips_style_conversion_large (the value conversion registry)
+    art          controls_core/stepper and lock, boot_flow/hud_adjust_minimap, hud_adjust_compass
+                 and background_legal_notices
+  Placement (3840 x 2160 design units) is measured from the PS5 boot-flow footage. The engine
+  fills the boot.* and legal.* data paths. StyleLevel is an engine binding: the text size level a
+  single element's style uses (the subtitle size preview).
+-->
+<UiViews>
+  <NativeViews>
+
+    <View name="SCRN_BootChoice">
+      <UIScreen>
+        <LayoutParams>
+          <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+          <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+        </LayoutParams>
+        <BehaviorSet>
+          <Behaviors>
+            <Item type="uiScreenHotkeyBehavior">
+              <Name>next_screen</Name>
+              <FlowOp><Link>continue</Link></FlowOp>
+              <HintText>IB_CONTINUE</HintText>
+              <Message>rage__fwuiInputMessageAccept</Message>
+            </Item>
+            <Item type="uiScreenHotkeyBehavior">
+              <Name>back</Name>
+              <FlowOp><Link>back</Link></FlowOp>
+              <HintText>IB_BACK</HintText>
+              <Message>rage__fwuiInputMessageBack</Message>
+            </Item>
+          </Behaviors>
+        </BehaviorSet>
+        <BindingSet>
+          <LinkRequests>
+            <Item>
+              <MemberPath><PathType>PATH_LOCAL</PathType><Path>BehaviorSet.Behaviors.back.HintVisible</Path></MemberPath>
+              <BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.backVisible</Path></BindingSetup>
+            </Item>
+          </LinkRequests>
+        </BindingSet>
+        <Name>SCRN_BootChoice</Name>
+        <Children>
+          <Item type="UIRectangle">
+            <LayoutParams>
+              <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+              <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+            </LayoutParams>
+            <Style>DUSTY_NEON_RIGHT_TOP_GRADIENT</Style>
+            <Name>RECT_Background_Gradient</Name>
+          </Item>
+
+          <!-- The title, centred at 45% of the height, and the divider under it. -->
+          <Item type="UIText">
+            <LayoutParams>
+              <topMargin value="867"/>
+              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+              <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+              <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+              <verticalAlignment>VALIGN_TOP</verticalAlignment>
+            </LayoutParams>
+            <BindingSet>
+              <LinkRequests>
+                <Item>
+                  <MemberPath><PathType>PATH_LOCAL</PathType><Path>RawText</Path></MemberPath>
+                  <BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.title</Path></BindingSetup>
+                </Item>
+              </LinkRequests>
+            </BindingSet>
+            <Style>FULLSCREEN_ALERT_HEADER_TEXT</Style>
+            <Name>TXT_Title</Name>
+            <HAlign>CENTER</HAlign>
+          </Item>
+          <Item type="UIRectangle">
+            <LayoutParams>
+              <topMargin value="1078"/>
+              <width value="1320"/>
+              <height value="4"/>
+              <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+              <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+              <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+              <verticalAlignment>VALIGN_TOP</verticalAlignment>
+            </LayoutParams>
+            <Style>DIVIDER_THEME_GRADIENT_CENTRAL</Style>
+            <Name>RECT_Divider</Name>
+          </Item>
+
+          <!-- The stepper: the value between two arrows (the stepper chevron in a dark circle). -->
+          <Item type="rage__fwuiPanel">
+            <LayoutParams>
+              <topMargin value="1095"/>
+              <width value="1208"/>
+              <height value="100"/>
+              <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+              <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+              <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+              <verticalAlignment>VALIGN_TOP</verticalAlignment>
+            </LayoutParams>
+            <Name>PAN_Stepper</Name>
+            <Children>
+              <Item type="rage__fwuiPanel">
+                <LayoutParams>
+                  <width value="64"/>
+                  <height value="64"/>
+                  <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                  <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                  <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                </LayoutParams>
+                <Name>PAN_ArrowLeft</Name>
+                <Children>
+                  <Item type="UICircle">
+                    <LayoutParams>
+                      <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                      <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                    </LayoutParams>
+                    <Name>CIR_Background</Name>
+                    <Color>COLOR_BACKGROUND_XDARK</Color>
+                    <Alpha value="55"/>
+                  </Item>
+                  <Item type="UIImage">
+                    <LayoutParams>
+                      <rightMargin value="4"/>
+                      <width value="26"/>
+                      <height value="52"/>
+                      <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+                      <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                      <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+                      <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                    </LayoutParams>
+                    <Name>IMG_ArrowLeft</Name>
+                    <FlipHorizontal value="true"/>
+                    <TextureDictionary>controls_core</TextureDictionary>
+                    <Texture>stepper</Texture>
+                  </Item>
+                </Children>
+              </Item>
+              <Item type="UIText">
+                <LayoutParams>
+                  <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                  <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+                  <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                </LayoutParams>
+                <BindingSet>
+                  <LinkRequests>
+                    <Item>
+                      <MemberPath><PathType>PATH_LOCAL</PathType><Path>RawText</Path></MemberPath>
+                      <BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.value</Path></BindingSetup>
+                    </Item>
+                    <Item>
+                      <MemberPath><PathType>PATH_LOCAL</PathType><Path>Style</Path></MemberPath>
+                      <BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.valueStyle</Path></BindingSetup>
+                    </Item>
+                    <Item>
+                      <MemberPath><PathType>PATH_LOCAL</PathType><Path>StyleLevel</Path></MemberPath>
+                      <BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.valueLevel</Path></BindingSetup>
+                    </Item>
+                  </LinkRequests>
+                </BindingSet>
+                <Style>MENU_TEXT_NEUTRAL_ENABLED</Style>
+                <Name>TXT_Value</Name>
+                <HAlign>CENTER</HAlign>
+              </Item>
+              <Item type="rage__fwuiPanel">
+                <LayoutParams>
+                  <width value="64"/>
+                  <height value="64"/>
+                  <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                  <horizontalAlignment>HALIGN_RIGHT</horizontalAlignment>
+                  <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                </LayoutParams>
+                <Name>PAN_ArrowRight</Name>
+                <Children>
+                  <Item type="UICircle">
+                    <LayoutParams>
+                      <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                      <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                    </LayoutParams>
+                    <Name>CIR_Background</Name>
+                    <Color>COLOR_BACKGROUND_XDARK</Color>
+                    <Alpha value="55"/>
+                  </Item>
+                  <Item type="UIImage">
+                    <LayoutParams>
+                      <leftMargin value="4"/>
+                      <width value="26"/>
+                      <height value="52"/>
+                      <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+                      <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                      <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+                      <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                    </LayoutParams>
+                    <Name>IMG_ArrowRight</Name>
+                    <TextureDictionary>controls_core</TextureDictionary>
+                    <Texture>stepper</Texture>
+                  </Item>
+                </Children>
+              </Item>
+            </Children>
+          </Item>
+
+          <!-- Pagination pips (controls/core/pagination_indicator), the selected one enabled. -->
+          <Item type="rage__fwuiStackPanel">
+            <LayoutParams>
+              <topMargin value="1225"/>
+              <height value="30"/>
+              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+              <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+              <horizontalAlignment>HALIGN_CENTER</horizontalAlignment>
+              <verticalAlignment>VALIGN_TOP</verticalAlignment>
+            </LayoutParams>
+            <SpecializedLayoutParams type="rage__StackPanelParams">
+              <padding value="16"/>
+              <orientation>PANEL_ORIENT_HORIZONTAL</orientation>
+            </SpecializedLayoutParams>
+            <Name>SP_Pips</Name>
+            <Children>
+              <Item type="UICircle">
+                <LayoutParams><verticalAlignment>VALIGN_CENTER</verticalAlignment></LayoutParams>
+                <BehaviorSet><Behaviors><Item type="uiBehaviorStyledStateLocal"><Name>StyledState</Name>
+                  <StyleConversion><SourceID>common_controls+pagination_pips_style_conversion_large</SourceID></StyleConversion></Item></Behaviors></BehaviorSet>
+                <BindingSet><LinkRequests>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>Enabled</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.pip0</Path></BindingSetup></Item>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>Visible</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.pip0Visible</Path></BindingSetup></Item>
+                </LinkRequests></BindingSet>
+                <Name>PRE_Pip1</Name>
+              </Item>
+              <Item type="UICircle">
+                <LayoutParams><verticalAlignment>VALIGN_CENTER</verticalAlignment></LayoutParams>
+                <BehaviorSet><Behaviors><Item type="uiBehaviorStyledStateLocal"><Name>StyledState</Name>
+                  <StyleConversion><SourceID>common_controls+pagination_pips_style_conversion_large</SourceID></StyleConversion></Item></Behaviors></BehaviorSet>
+                <BindingSet><LinkRequests>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>Enabled</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.pip1</Path></BindingSetup></Item>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>Visible</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.pip1Visible</Path></BindingSetup></Item>
+                </LinkRequests></BindingSet>
+                <Name>PRE_Pip2</Name>
+              </Item>
+              <Item type="UICircle">
+                <LayoutParams><verticalAlignment>VALIGN_CENTER</verticalAlignment></LayoutParams>
+                <BehaviorSet><Behaviors><Item type="uiBehaviorStyledStateLocal"><Name>StyledState</Name>
+                  <StyleConversion><SourceID>common_controls+pagination_pips_style_conversion_large</SourceID></StyleConversion></Item></Behaviors></BehaviorSet>
+                <BindingSet><LinkRequests>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>Enabled</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.pip2</Path></BindingSetup></Item>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>Visible</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.pip2Visible</Path></BindingSetup></Item>
+                </LinkRequests></BindingSet>
+                <Name>PRE_Pip3</Name>
+              </Item>
+              <Item type="UICircle">
+                <LayoutParams><verticalAlignment>VALIGN_CENTER</verticalAlignment></LayoutParams>
+                <BehaviorSet><Behaviors><Item type="uiBehaviorStyledStateLocal"><Name>StyledState</Name>
+                  <StyleConversion><SourceID>common_controls+pagination_pips_style_conversion_large</SourceID></StyleConversion></Item></Behaviors></BehaviorSet>
+                <BindingSet><LinkRequests>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>Enabled</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.pip3</Path></BindingSetup></Item>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>Visible</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.pip3Visible</Path></BindingSetup></Item>
+                </LinkRequests></BindingSet>
+                <Name>PRE_Pip4</Name>
+              </Item>
+            </Children>
+          </Item>
+
+          <!-- Bottom left: the previews (Navigation Experience) above the description. -->
+          <Item type="rage__fwuiStackPanel">
+            <LayoutParams>
+              <leftMargin value="66"/>
+              <bottomMargin value="66"/>
+              <maxWidth value="1728"/>
+              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+              <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+              <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+              <verticalAlignment>VALIGN_BOTTOM</verticalAlignment>
+            </LayoutParams>
+            <SpecializedLayoutParams type="rage__StackPanelParams"/>
+            <Name>SP_Footer</Name>
+            <Children>
+              <Item type="UIImage">
+                <LayoutParams>
+                  <bottomMargin value="16"/>
+                  <width value="684"/>
+                  <height value="86"/>
+                  <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                  <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                  <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                </LayoutParams>
+                <BindingSet><LinkRequests>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>Visible</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.compass</Path></BindingSetup></Item>
+                </LinkRequests></BindingSet>
+                <Name>IMG_CompassPreview</Name>
+                <TextureDictionary>boot_flow</TextureDictionary>
+                <Texture>hud_adjust_compass</Texture>
+              </Item>
+              <Item type="UIImage">
+                <LayoutParams>
+                  <bottomMargin value="28"/>
+                  <width value="684"/>
+                  <height value="389"/>
+                  <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                  <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                  <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                </LayoutParams>
+                <BindingSet><LinkRequests>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>Visible</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.preview</Path></BindingSetup></Item>
+                </LinkRequests></BindingSet>
+                <Name>IMG_MinimapPreview</Name>
+                <TextureDictionary>boot_flow</TextureDictionary>
+                <Texture>hud_adjust_minimap</Texture>
+              </Item>
+              <Item type="UIText">
+                <LayoutParams>
+                  <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                  <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                  <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                </LayoutParams>
+                <BindingSet><LinkRequests>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>RawText</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>boot.description</Path></BindingSetup></Item>
+                </LinkRequests></BindingSet>
+                <Style>MENU_TEXT_NEUTRAL_ENABLED</Style>
+                <Name>TXT_Description</Name>
+              </Item>
+            </Children>
+          </Item>
+        </Children>
+      </UIScreen>
+    </View>
+
+    <View name="SCRN_BootLegal">
+      <UIScreen>
+        <LayoutParams>
+          <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+          <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+        </LayoutParams>
+        <BehaviorSet>
+          <Behaviors>
+            <Item type="uiScreenHotkeyBehavior">
+              <Name>select</Name>
+              <HintText>IB_SELECT</HintText>
+              <Message>rage__fwuiInputMessageAccept</Message>
+            </Item>
+          </Behaviors>
+        </BehaviorSet>
+        <BindingSet>
+          <LinkRequests>
+            <Item>
+              <MemberPath><PathType>PATH_LOCAL</PathType><Path>BehaviorSet.Behaviors.select.HintVisible</Path></MemberPath>
+              <BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>legal.nextEnabled</Path></BindingSetup>
+            </Item>
+          </LinkRequests>
+        </BindingSet>
+        <Name>SCRN_BootLegal</Name>
+        <Children>
+          <Item type="UIRectangle">
+            <LayoutParams>
+              <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+              <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+            </LayoutParams>
+            <Style>DUSTY_NEON_RIGHT_TOP_GRADIENT</Style>
+            <Name>RECT_Background_Gradient</Name>
+          </Item>
+          <Item type="UIImage">
+            <LayoutParams>
+              <width value="1920"/>
+              <height value="960"/>
+              <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+              <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+              <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+              <verticalAlignment>VALIGN_BOTTOM</verticalAlignment>
+            </LayoutParams>
+            <Name>IMG_Background_Art</Name>
+            <TextureDictionary>boot_flow</TextureDictionary>
+            <Texture>background_legal_notices</Texture>
+          </Item>
+
+          <Item type="UIText">
+            <LayoutParams>
+              <leftMargin value="64"/>
+              <topMargin value="92"/>
+              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+              <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+              <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+              <verticalAlignment>VALIGN_TOP</verticalAlignment>
+            </LayoutParams>
+            <BindingSet><LinkRequests>
+              <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>RawText</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>legal.title</Path></BindingSetup></Item>
+            </LinkRequests></BindingSet>
+            <Style>MENU_HEADER</Style>
+            <Name>TXT_Title</Name>
+          </Item>
+
+          <!-- The notices: Copyright (read, locked), the photosensitivity warning, and Next. -->
+          <Item type="rage__fwuiPanel">
+            <LayoutParams>
+              <leftMargin value="64"/>
+              <topMargin value="352"/>
+              <width value="1440"/>
+              <height value="128"/>
+              <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+              <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+              <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+              <verticalAlignment>VALIGN_TOP</verticalAlignment>
+            </LayoutParams>
+            <Name>ROW_Copyright</Name>
+            <Children>
+              <Item type="UIImage">
+                <LayoutParams>
+                  <leftMargin value="48"/>
+                  <width value="40"/>
+                  <height value="40"/>
+                  <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                  <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                  <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                </LayoutParams>
+                <Name>IMG_Lock</Name>
+                <Color>COLOR_TEXT_LIGHT_EMPHASIS_LOW</Color>
+                <TextureDictionary>controls_core</TextureDictionary>
+                <Texture>lock</Texture>
+              </Item>
+              <Item type="UIText">
+                <LayoutParams>
+                  <leftMargin value="100"/>
+                  <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                  <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                  <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                </LayoutParams>
+                <BindingSet><LinkRequests>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>RawText</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>legal.copyright</Path></BindingSetup></Item>
+                </LinkRequests></BindingSet>
+                <Style>MENU_TEXT_NEUTRAL_DISABLED</Style>
+                <Name>TXT_Label</Name>
+              </Item>
+            </Children>
+          </Item>
+
+          <Item type="rage__fwuiPanel">
+            <LayoutParams>
+              <leftMargin value="64"/>
+              <topMargin value="488"/>
+              <width value="1440"/>
+              <height value="128"/>
+              <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+              <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+              <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+              <verticalAlignment>VALIGN_TOP</verticalAlignment>
+            </LayoutParams>
+            <BehaviorSet>
+              <Behaviors>
+                <Item type="uiScreenFocusableBehavior"><Name>focusable</Name></Item>
+                <Item type="uiBehaviorStyledState">
+                  <StyleConversion><SourceID>common_controls+list_item_background</SourceID></StyleConversion>
+                  <Context><PathType>PATH_LOCAL</PathType><Path>Background</Path></Context>
+                </Item>
+                <Item type="uiBehaviorStyledStateMultiTarget">
+                  <StyleConversion><SourceID>common_controls+list_item_text_body_conversion</SourceID></StyleConversion>
+                  <Contexts><Item><PathType>PATH_LOCAL</PathType><Path>TXT_Label</Path></Item></Contexts>
+                </Item>
+              </Behaviors>
+            </BehaviorSet>
+            <Name>ROW_Warning</Name>
+            <Children>
+              <Item type="UIRectangle">
+                <LayoutParams>
+                  <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                  <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                </LayoutParams>
+                <Style>MENU_BACKGROUND_NEUTRAL_ENABLED</Style>
+                <Name>Background</Name>
+              </Item>
+              <Item type="UIText">
+                <LayoutParams>
+                  <leftMargin value="32"/>
+                  <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                  <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                  <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                </LayoutParams>
+                <BindingSet><LinkRequests>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>RawText</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>legal.warning</Path></BindingSetup></Item>
+                </LinkRequests></BindingSet>
+                <Style>MENU_TEXT_NEUTRAL_ENABLED</Style>
+                <Name>TXT_Label</Name>
+              </Item>
+            </Children>
+          </Item>
+
+          <Item type="rage__fwuiPanel">
+            <LayoutParams>
+              <leftMargin value="64"/>
+              <topMargin value="748"/>
+              <width value="880"/>
+              <height value="128"/>
+              <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+              <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+              <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+              <verticalAlignment>VALIGN_TOP</verticalAlignment>
+            </LayoutParams>
+            <BehaviorSet>
+              <Behaviors>
+                <Item type="uiScreenFocusableBehavior"><Name>focusable</Name></Item>
+                <Item type="uiBehaviorStyledState">
+                  <StyleConversion><SourceID>common_controls+list_item_background_with_outline</SourceID></StyleConversion>
+                  <Context><PathType>PATH_LOCAL</PathType><Path>Background</Path></Context>
+                </Item>
+                <Item type="uiBehaviorStyledStateMultiTarget">
+                  <StyleConversion><SourceID>common_controls+list_item_text_body_conversion</SourceID></StyleConversion>
+                  <Contexts><Item><PathType>PATH_LOCAL</PathType><Path>TXT_Label</Path></Item></Contexts>
+                </Item>
+              </Behaviors>
+            </BehaviorSet>
+            <BindingSet><LinkRequests>
+              <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>Enabled</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>legal.nextEnabled</Path></BindingSetup></Item>
+            </LinkRequests></BindingSet>
+            <Name>ROW_Next</Name>
+            <Children>
+              <Item type="UIRectangle">
+                <LayoutParams>
+                  <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                  <verticalAlignment>VALIGN_STRETCH</verticalAlignment>
+                </LayoutParams>
+                <Style>MENU_BACKGROUND_WITH_OUTLINE_NEUTRAL_ENABLED</Style>
+                <Name>Background</Name>
+              </Item>
+              <Item type="UIText">
+                <LayoutParams>
+                  <leftMargin value="32"/>
+                  <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+                  <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+                  <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                </LayoutParams>
+                <BindingSet><LinkRequests>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>RawText</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>legal.next</Path></BindingSetup></Item>
+                </LinkRequests></BindingSet>
+                <Style>MENU_TEXT_NEUTRAL_ENABLED</Style>
+                <Name>TXT_Label</Name>
+              </Item>
+              <Item type="UIImage">
+                <LayoutParams>
+                  <rightMargin value="40"/>
+                  <width value="18"/>
+                  <height value="36"/>
+                  <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+                  <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                  <horizontalAlignment>HALIGN_RIGHT</horizontalAlignment>
+                  <verticalAlignment>VALIGN_CENTER</verticalAlignment>
+                </LayoutParams>
+                <Name>IMG_Arrow</Name>
+                <TextureDictionary>controls_core</TextureDictionary>
+                <Texture>stepper</Texture>
+              </Item>
+            </Children>
+          </Item>
+
+          <!-- The notice (boot_flow_new/controls/policy_text_info_panel: subheader, divider, text). -->
+          <Item type="rage__fwuiStackPanel">
+            <LayoutParams>
+              <leftMargin value="1988"/>
+              <topMargin value="360"/>
+              <width value="1744"/>
+              <widthContentMode>CONTENT_MODE_RAW</widthContentMode>
+              <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+              <horizontalAlignment>HALIGN_LEFT</horizontalAlignment>
+              <verticalAlignment>VALIGN_TOP</verticalAlignment>
+            </LayoutParams>
+            <SpecializedLayoutParams type="rage__StackPanelParams"/>
+            <Name>SP_Notice</Name>
+            <Children>
+              <Item type="UIText">
+                <LayoutParams>
+                  <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                  <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                </LayoutParams>
+                <BindingSet><LinkRequests>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>RawText</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>legal.heading</Path></BindingSetup></Item>
+                </LinkRequests></BindingSet>
+                <Style>MENU_SUBHEADER_MULTILINE</Style>
+                <Name>TXT_Heading</Name>
+              </Item>
+              <Item type="UIRectangle">
+                <LayoutParams>
+                  <topMargin value="12"/>
+                  <height value="3"/>
+                  <heightContentMode>CONTENT_MODE_RAW</heightContentMode>
+                  <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                  <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                </LayoutParams>
+                <Style>DIVIDER_THEME_GRADIENT</Style>
+                <Name>RECT_Divider</Name>
+              </Item>
+              <Item type="UIText">
+                <LayoutParams>
+                  <topMargin value="28"/>
+                  <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                  <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                </LayoutParams>
+                <BindingSet><LinkRequests>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>RawText</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>legal.subheading</Path></BindingSetup></Item>
+                </LinkRequests></BindingSet>
+                <Style>MENU_TEXT_NEUTRAL_ENABLED</Style>
+                <Name>TXT_Subheading</Name>
+              </Item>
+              <Item type="UIText">
+                <LayoutParams>
+                  <topMargin value="24"/>
+                  <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                  <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                </LayoutParams>
+                <BindingSet><LinkRequests>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>RawText</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>legal.p1</Path></BindingSetup></Item>
+                </LinkRequests></BindingSet>
+                <Style>MENU_TEXT_NEUTRAL_ENABLED</Style>
+                <Name>TXT_Paragraph1</Name>
+              </Item>
+              <Item type="UIText">
+                <LayoutParams>
+                  <topMargin value="24"/>
+                  <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                  <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                </LayoutParams>
+                <BindingSet><LinkRequests>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>RawText</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>legal.p2</Path></BindingSetup></Item>
+                </LinkRequests></BindingSet>
+                <Style>MENU_TEXT_NEUTRAL_ENABLED</Style>
+                <Name>TXT_Paragraph2</Name>
+              </Item>
+              <Item type="UIText">
+                <LayoutParams>
+                  <topMargin value="24"/>
+                  <horizontalAlignment>HALIGN_STRETCH</horizontalAlignment>
+                  <verticalAlignment>VALIGN_TOP</verticalAlignment>
+                </LayoutParams>
+                <BindingSet><LinkRequests>
+                  <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>RawText</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>legal.p3</Path></BindingSetup></Item>
+                </LinkRequests></BindingSet>
+                <Style>MENU_TEXT_NEUTRAL_ENABLED</Style>
+                <Name>TXT_Paragraph3</Name>
+              </Item>
+            </Children>
+          </Item>
+
+          <!-- The reading countdown, bottom right (Next unlocks when it ends). -->
+          <Item type="UIText">
+            <LayoutParams>
+              <rightMargin value="120"/>
+              <bottomMargin value="66"/>
+              <widthContentMode>CONTENT_MODE_AUTO</widthContentMode>
+              <heightContentMode>CONTENT_MODE_AUTO</heightContentMode>
+              <horizontalAlignment>HALIGN_RIGHT</horizontalAlignment>
+              <verticalAlignment>VALIGN_BOTTOM</verticalAlignment>
+            </LayoutParams>
+            <BindingSet><LinkRequests>
+              <Item><MemberPath><PathType>PATH_LOCAL</PathType><Path>RawText</Path></MemberPath><BindingSetup><PathType>PATH_ABSOLUTE</PathType><Path>legal.countdown</Path></BindingSetup></Item>
+            </LinkRequests></BindingSet>
+            <Style>BUTTON_PROMPT_TEXT_NEUTRAL_ENABLED</Style>
+            <Name>TXT_Countdown</Name>
+          </Item>
+        </Children>
+      </UIScreen>
+    </View>
+
+  </NativeViews>
+</UiViews>

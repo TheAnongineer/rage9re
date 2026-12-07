@@ -1,0 +1,44 @@
+name: Bug report
+description: Report reproducible incorrect behavior in rage9re.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach game executables, RPF archives, encryption keys, or other proprietary data.
+        Redact local paths and account information.
+  - type: input
+    id: revision
+    attributes:
+      label: rage9re revision
+      description: Commit hash or release identifier.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Windows version, GPU, driver, Visual Studio/CMake versions, and launch options.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: Include the relevant tail of `%LOCALAPPDATA%\rage9re\rage9re.log`.
+    validations:
+      required: true
+

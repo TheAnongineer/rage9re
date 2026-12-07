@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  RECONSTRUCTED. Not game data: a stand-in for the package's boot_flow_new/flow/boot_flow_main
+  (data.rpf, UI archive 380, entry 1156), which is stored encrypted. When the document is readable
+  (a decrypted copy given with the decrypted-folder option, as <dir>\ui\boot_flow_new\flow\boot_flow_main.rbf),
+  rage9re runs that instead and this file is not used.
+
+  What is from the game:
+  - The flow-block format and the engine that runs it.
+  - When the flow runs. The startup sequencer (FUN_141d83960) pumps UI frames in step 0xD while the
+    app boot_flow (joaat BAAB6434) is active. State type E307CF7F launches the app once an engaged
+    user is present (FUN_1427e8c10).
+  - The settings flows' boot hooks: settings_launcher_flow has the FromBootFlow entry, and
+    settings_flow has is_in_boot_flow.
+  - StateSaveSettings, and the screens' documents where the package has them readable:
+    - brightness: SCRN_SDR, 11d5e000 / 12079000;
+    - finish: SCRN_FinalizeOptions, 11d53000.
+  What is reconstructed:
+  - The order of the screens and the first-boot conditions, taken from PS5 reference footage.
+  - The reconstructed__ state types. EngineScreen is a screen rage9re draws itself:
+    narration, the stinger, the setup choices, settings and legal. The StateIs* and StateShould*
+    types are questions rage9re answers.
+-->
+<rage__fwuiFlowBlock>
+  <ID>boot_flow_main</ID>
+  <EntryPoints>
+    <Item>
+      <TargetPath>
+        <pathElements>
+          <Item>first_boot_check</Item>
+        </pathElements>
+      </TargetPath>
+      <ID>default</ID>
+    </Item>
+  </EntryPoints>
+  <ExitPoints>
+    <Item>
+      <ID>boot_complete</ID>
+    </Item>
+  </ExitPoints>
+  <FlowRoot>
+    <ID>boot_flow_root</ID>
+    <State type="rage__StateActivitySentinel"/>
+    <Children>
+      <Item>
+        <ID>first_boot_check</ID>
+        <State type="reconstructed__StateIsFirstBoot"/>
+        <LinkMap>
+          <Item key="yes"><TargetPath><pathElements><Item>^</Item><Item>narration</Item></pathElements></TargetPath></Item>
+          <Item key="no"><TargetPath><pathElements><Item>^</Item><Item>stinger</Item></pathElements></TargetPath></Item>
+        </LinkMap>
+      </Item>
+      <Item>
+        <ID>narration</ID>
+        <State type="reconstructed__StateEngineScreen"><Screen>narration</Screen></State>
+        <LinkMap>
+          <Item key="next"><TargetPath><pathElements><Item>^</Item><Item>stinger</Item></pathElements></TargetPath></Item>
+        </LinkMap>
+      </Item>
+      <Item>
+        <ID>stinger</ID>
+        <State type="reconstructed__StateEngineScreen"><Screen>stinger</Screen></State>
+        <LinkMap>
+          <Item key="next"><TargetPath><pathElements><Item>^</Item><Item>setup_check</Item></pathElements></TargetPath></Item>
+        </LinkMap>
+      </Item>
+      <Item>
+        <ID>setup_check</ID>
+        <State type="reconstructed__StateShouldRunSetup"/>
+        <LinkMap>
+          <Item key="yes"><TargetPath><pathElements><Item>^</Item><Item>navigation</Item></pathElements></TargetPath></Item>
+          <Item key="no"><TargetPath><pathElements><Item>^</Item><Item>settings_check</Item></pathElements></TargetPath></Item>
+        </LinkMap>
+      </Item>
+      <Item>
+        <ID>navigation</ID>
+        <State type="reconstructed__StateEngineScreen"><Screen>navigation</Screen></State>
+        <LinkMap>
+          <Item key="next"><TargetPath><pathElements><Item>^</Item><Item>text_size</Item></pathElements></TargetPath></Item>
+        </LinkMap>
+      </Item>
+      <Item>
+        <ID>text_size</ID>
+        <State type="reconstructed__StateEngineScreen"><Screen>textsize</Screen></State>
+        <LinkMap>
+          <Item key="next"><TargetPath><pathElements><Item>^</Item><Item>subtitles</Item></pathElements></TargetPath></Item>
+          <Item key="back"><TargetPath><pathElements><Item>^</Item><Item>navigation</Item></pathElements></TargetPath></Item>
+        </LinkMap>
+      </Item>
+      <Item>
+        <ID>subtitles</ID>
+        <State type="reconstructed__StateEngineScreen"><Screen>subtitles</Screen></State>
+        <LinkMap>
+          <Item key="next"><TargetPath><pathElements><Item>^</Item><Item>brightness</Item></pathElements></TargetPath></Item>
+          <Item key="back"><TargetPath><pathElements><Item>^</Item><Item>text_size</Item></pathElements></TargetPath></Item>
+        </LinkMap>
+      </Item>
+      <Item>
+        <ID>brightness</ID>
+        <State type="reconstructed__StateEngineScreen"><Screen>brightness</Screen></State>
+        <LinkMap>
+          <Item key="next"><TargetPath><pathElements><Item>^</Item><Item>finish</Item></pathElements></TargetPath></Item>
+          <Item key="back"><TargetPath><pathElements><Item>^</Item><Item>subtitles</Item></pathElements></TargetPath></Item>
+        </LinkMap>
+      </Item>
+      <Item>
+        <ID>finish</ID>
+        <State type="reconstructed__StateEngineScreen"><Screen>finish</Screen></State>
+        <LinkMap>
+          <Item key="next"><TargetPath><pathElements><Item>^</Item><Item>save_setup</Item></pathElements></TargetPath></Item>
+          <Item key="back"><TargetPath><pathElements><Item>^</Item><Item>brightness</Item></pathElements></TargetPath></Item>
+        </LinkMap>
+      </Item>
+      <Item>
+        <ID>save_setup</ID>
+        <State type="StateSaveSettings"/>
+        <LinkMap>
+          <Item key="next"><TargetPath><pathElements><Item>^</Item><Item>settings_check</Item></pathElements></TargetPath></Item>
+        </LinkMap>
+      </Item>
+      <Item>
+        <ID>settings_check</ID>
+        <State type="reconstructed__StateShouldOpenSettings"/>
+        <LinkMap>
+          <Item key="yes"><TargetPath><pathElements><Item>^</Item><Item>settings</Item></pathElements></TargetPath></Item>
+          <Item key="no"><TargetPath><pathElements><Item>^</Item><Item>legal</Item></pathElements></TargetPath></Item>
+        </LinkMap>
+      </Item>
+      <Item>
+        <ID>settings</ID>
+        <State type="reconstructed__StateEngineScreen"><Screen>settings</Screen></State>
+        <LinkMap>
+          <Item key="next"><TargetPath><pathElements><Item>^</Item><Item>save_settings</Item></pathElements></TargetPath></Item>
+        </LinkMap>
+      </Item>
+      <Item>
+        <ID>save_settings</ID>
+        <State type="StateSaveSettings"/>
+        <LinkMap>
+          <Item key="next"><TargetPath><pathElements><Item>^</Item><Item>legal</Item></pathElements></TargetPath></Item>
+        </LinkMap>
+      </Item>
+      <Item>
+        <ID>legal</ID>
+        <State type="reconstructed__StateEngineScreen"><Screen>legal</Screen></State>
+        <LinkMap>
+          <Item key="next"><TargetPath><pathElements><Item>boot_complete</Item></pathElements></TargetPath></Item>
+        </LinkMap>
+      </Item>
+    </Children>
+  </FlowRoot>
+</rage__fwuiFlowBlock>

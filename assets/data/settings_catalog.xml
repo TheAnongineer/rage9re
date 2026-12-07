@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The settings menu's tabs and rows. The package does not hold this list: the game's executable
+  builds it for settings_menu.DataProvider (Categories, ItemSource). Labels, options and
+  descriptions are text label hashes of the settings text bank (or the game bank for shared
+  words); previews name settings_menu_* textures. Converted from rage9re's SettingsCatalog.cs,
+  whose rows follow published lists of the console menu and the recording.
+    Toggle    key, label, default on/off, description, previews
+    Stepper   key, label, default option index, options, descriptions (one, or one per option), previews
+    Slider    key, label, min, max, default, description, previews
+    Value     a read-only label and value;  Action  a row that opens something (opens: a screen);  Header  a subheader
+    requires  the key of a toggle that unlocks the row;  locked  shown but never available
+-->
+<SettingsCatalog>
+  <Tab label="AE339CF9"><!-- Control Scheme -->
+    <Stepper key="controls.scheme" label="AE339CF9" default="0" options="081452DA 78DA3241 DFB61531" descriptions=""/>
+    <Stepper key="controls.preview" label="20718561" default="0" options="5D43E54A 685DC423 CE1BB007 AB92A525 BFC95CFE C3B73890 1DF68BDF DF221095" descriptions=""/>
+  </Tab>
+  <Tab label="35168DB3"><!-- Controller -->
+    <Header label="BAAFCADB"/>
+    <Slider key="controller.look_h" label="EDB6D158" min="0" max="14" default="7" description="72D4F170"/>
+    <Slider key="controller.look_v" label="90854206" min="0" max="14" default="7" description="6AC27CAA"/>
+    <Slider key="controller.aim_h" label="DE99D04B" min="0" max="14" default="7" description="76F92536"/>
+    <Slider key="controller.aim_v" label="6F187992" min="0" max="14" default="7" description="107614F0"/>
+    <Slider key="controller.look_accel" label="7D065DE1" min="0" max="14" default="7" description="A60F435B"/>
+    <Slider key="controller.aim_accel" label="DE70533D" min="0" max="14" default="7" description="093AA533"/>
+    <Stepper key="controller.response_curve" label="C9E32F3E" default="0" options="D99D8E3A 054FE59E F37741ED A3842208" descriptions="5542828B 7EFE1024 ECED02C8 40EFE693"/>
+    <Header label="B38EAC14"/>
+    <Stepper key="controller.invert_look" label="996113A0" default="0" options="FDA27101 D0D907CD 9B3352DE 314250DA" descriptions="8FDDE1EB 4613FD9B D402012A 657CA521"/>
+    <Stepper key="controller.invert_move" label="1B79D258" default="0" options="FDA27101 D0D907CD 9B3352DE 314250DA" descriptions="DA12F6BD AD0CA181 EEB5939C 5CA81229"/>
+    <Stepper key="controller.invert_map" label="C4316DD6" default="0" options="FDA27101 D0D907CD 9B3352DE 314250DA" descriptions="E7482975 F73406FB B659D289 D85B0D0A"/>
+    <Toggle key="controller.invert_aircraft" label="9D33E39B" default="off" description="3A92F7DD"/>
+    <Header label="BC404301"/>
+    <Slider key="controller.vibration" label="D1F6806A" min="0" max="10" default="10" description="9A22F460"/>
+    <Slider key="controller.deadzone_left" label="616E7C55" min="0" max="10" default="5" description="084D29E6"/>
+    <Slider key="controller.deadzone_right" label="9201921A" min="0" max="10" default="5" description="E2FA4608"/>
+    <Stepper key="controller.view_button" label="850F2306" default="0" options="4390584C 3C66FDD9" descriptions="D6A3D232"/>
+  </Tab>
+  <Tab label="614B2D9F"><!-- Gameplay -->
+    <Header label="2634705D"/>
+    <Stepper key="gameplay.targeting" label="5DEAB779" default="0" options="DC59B79B ED93DA0F FD3C7960" descriptions="A44C2DCD 8439E556 81BAF9F3"/>
+    <Slider key="gameplay.aim_assist" label="C35CA319" min="0" max="4" default="4" description="DB185D68"/>
+    <Toggle key="gameplay.shooting_assist" label="3C487337" default="on" description="AB429897"/>
+    <Toggle key="gameplay.drive_by_assist" label="ED6D9BCC" default="on" description="04203605"/>
+    <Toggle key="gameplay.quick_draw" label="D3635473" default="on" description="DDDB5D09"/>
+    <Stepper key="gameplay.cover_selection" label="B94BF234" default="0" options="7A58267C 3EA85C1F" descriptions="FDAA5EE7"/>
+    <Stepper key="gameplay.holster" label="611D6CDB" default="0" options="F4D9E83A 0759F733" descriptions="893EE9D9"/>
+    <Header label="421F12BE"/>
+    <Stepper key="gameplay.movement_speed" label="0C40E9E4" default="3" options="90450E5D ABF8802D 4E23EC50 2350A94F" descriptions="4C305752 A20637EE 4E064EB7 A5D36BD3"/>
+    <Stepper key="gameplay.combat_speed" label="DB536382" default="2" options="90450E5D ABF8802D 1AFD75D9" descriptions="DC145F2D A709E0E3 62488D71"/>
+    <Toggle key="gameplay.stand_sprint" label="B0EBAECB" default="off" description="86300763"/>
+    <Header label="4451EE58"/>
+    <Stepper key="gameplay.tap_assist" label="6C458624" default="0" options="AF43A31E 961F72A0 33F828AF 55026957 5FA84633" descriptions="89145D61"/>
+    <Stepper key="gameplay.hold_delay" label="3CED5F0B" default="0" options="C568709A D77B47F6 E4BCE279 2CDDF2B2 C99B2C2E D8F9CAEB E70EE715 7284FDFF 02B29E5C 0D8CB410 3DEAE2C9" descriptions="4B1C98B7"/>
+    <Stepper key="gameplay.hold_assist" label="D52C9EC2" default="0" options="4CB1E08A 921C097E 05AD6F3F A4B2AC5B" descriptions="E4DDA9AC"/>
+    <Stepper key="gameplay.focus" label="2DC45E82" default="0" options="87CA238A A2C0D977 B4FA7DEA" descriptions="B21075B1"/>
+    <Stepper key="gameplay.dpad_actions" label="8F736E9E" default="0" options="536C9BF1 4561181B" descriptions="2056FC9C"/>
+    <Stepper key="gameplay.aiming" label="30A719B0" default="0" options="28DB1B3D 9675F021" descriptions="949813F1"/>
+    <Stepper key="gameplay.interact" label="DCA44D5E" default="0" options="7DE944B8 B51C2C8F" descriptions="E8C3BEF6"/>
+    <Stepper key="gameplay.loadout" label="231581DC" default="0" options="E4F6A582 BA07A7E0" descriptions="EDE51427 6592FBFE"/>
+    <Stepper key="gameplay.fishing" label="D1420C4C" default="0" options="0B5F5AA5 1E2CEEE0 1E50FD58" descriptions="214B229C 77EEB24F 664E8910"/>
+    <Stepper key="gameplay.nitrous" label="E1CF434E" default="0" options="6A27E0DD FB836C24" descriptions="A57F558F"/>
+    <Toggle key="gameplay.simplified_minigames" label="51D93051" default="off" description="EC6ECC62"/>
+    <Stepper key="gameplay.auto_drive" label="6C3F075B" default="0" options="CB2496A0 D77D2CAD" descriptions="364F6149 FD7B633D"/>
+    <Toggle key="gameplay.auto_helmet" label="8204AB8B" default="off" description="FA5B9355"/>
+    <Toggle key="gameplay.accessible_combat" label="9C27E015" default="off" description="F26CEF77"/>
+    <Toggle key="gameplay.reduced_vehicle_damage" label="5F7AAC35" default="off" description="C1606D33"/>
+  </Tab>
+  <Tab label="C399A717"><!-- Display -->
+    <Action key="display.brightness" label="584F5FD3" description="43231A7C" opens="brightness"/>
+    <Action label="183F113C" description="4BA00CCC"/>
+    <Header label="96851F91"/>
+    <Slider key="display.status_effects" label="0A48BC6A" min="0" max="5" default="5" description="621F2867" previews="display_status_effect_intensity_01"/>
+    <Slider key="display.hit_effects" label="93799874" min="0" max="5" default="5" description="9BB2756D" previews="display_hit_effect_intensity_01"/>
+    <Slider key="display.awareness_effects" label="B60AF997" min="0" max="5" default="5" description="6256F3AF" previews="display_awareness_effect_intensity_01"/>
+    <Slider key="display.motion_blur" label="ACB17ED7" min="0" max="10" default="3" description="E30571AC"/>
+    <Toggle key="display.dismemberment" label="CB6215A1" default="on" description="9BBD3BF3"/>
+    <Stepper key="display.blood_gore" label="B631B899" default="2" options="D4F738DF 5C989DF7 9C1CC48D" descriptions="6C4F0475"/>
+    <Stepper key="display.flashbang" label="F99CBD83" default="0" options="07675E82 E3584210" descriptions="CDBBF7F1"/>
+    <Toggle key="display.focus_trail_colorblind" label="B34EAE49" default="off" description="FF848FA4" previews="display_colorblind_hunting_trails_01 display_colorblind_hunting_trails_02"/>
+    <Toggle key="display.brightness_reduction" label="B89F6669" default="off" description="549B9B7F"/>
+    <Header label="93AAA68F"/>
+    <Toggle key="display.high_contrast" label="93AAA68F" default="off" description="06AA406C" previews="display_high_contrast_shaders_01"/>
+    <Action label="7B00434F" description="B150D8A8" previews="display_player_color_01" requires="display.high_contrast"/>
+    <Action label="424339E2" description="12407CF0" previews="display_allies_color_01" requires="display.high_contrast"/>
+    <Action label="A24BCD1F" description="DE04BBED" previews="display_threat_color_01" requires="display.high_contrast"/>
+    <Action label="122E102A" description="AAC86E48" previews="display_interactive_color_01" requires="display.high_contrast"/>
+    <Slider key="display.high_contrast_opacity" label="CDC60E3F" min="0" max="10" default="10" description="62B1810D" requires="display.high_contrast"/>
+  </Tab>
+  <Tab label="BF61ECA3"><!-- UI -->
+    <Value label="6D12819C" value="C9667422" description="1CCADAEB"/>
+    <Header label="04110E99"/>
+    <Stepper key="ui.text_size" label="DCFAF17E" default="0" options="A945695F 309A9958 3C7207A1 9C4F9394" descriptions="217E41EE"/>
+    <Stepper key="ui.color_adjustments" label="1F0AB117" default="0" options="F1E1A233 83983A27 E6B22101 3A8ECF51" descriptions="9811ECFB"/>
+    <Stepper key="ui.map_blip_size" label="E5DBCBD6" default="0" options="D946BB93 93874781" descriptions="E8FBEBB6" previews="ui_map_blip_size_01 ui_map_blip_size_02"/>
+    <Stepper key="ui.minimap_blip_size" label="93DB6006" default="0" options="0EDA95DE 4DF29E8F" descriptions="0AFF4982" previews="ui_minimap_blip_size_01 ui_minimap_blip_size_02"/>
+    <Stepper key="ui.marker_size" label="DDDD0090" default="0" options="ACC1C8BC 93874781" descriptions="375825B1" previews="ui_inworld_blip_size_01 ui_inworld_blip_size_02"/>
+    <Header label="AB58062C"/>
+    <Stepper key="ui.subtitles" label="21D6C957" default="0" options="554BA53D 1965C297 5BDA3712" descriptions="DE3513EB 9D8EDC2E 8F2903E1"/>
+    <Stepper key="ui.closed_captions" label="DC526DCF" default="0" options="D2F60214 AD8F314F 6B1A2513 D03D2C24" descriptions="741D4647 3D2827B0 12111510 601A834F"/>
+    <Stepper key="ui.subtitle_size" label="F808EAFE" default="1" options="A945695F 309A9958 3C7207A1 9C4F9394" descriptions="1C1B49B4"/>
+    <Toggle key="ui.speaker_names" label="D399AC5E" default="off" description="6478FAF7"/>
+    <Stepper key="ui.subtitle_background" label="73379C9B" default="0" options="C05B3398 8272096E 98EEA339" descriptions="17CFF701 D6B4B452 E22DDE53"/>
+    <Header label="2563343A"/>
+    <Stepper key="ui.minimap" label="05FB301F" default="1" options="8FC267C0 27441FC8 F1E1A233" descriptions="EDF0F0B9 4CEC8A5B 97672802" previews="ui_mini_map_01"/>
+    <Stepper key="ui.compass" label="8F9FAA2E" default="2" options="8FC267C0 3C6AB4B0 F1E1A233" descriptions="DE13D595 F63D0713 450A9742" previews="ui_compass_01"/>
+    <Stepper key="ui.gps_turn_indicators" label="A9B4F29A" default="0" options="34C70B3E 061231E1 A81C5DE6" descriptions="37E3747F BD64D323 2E81CA62" previews="ui_gps_turn_indicator_01 ui_gps_turn_indicator_02 ui_gps_turn_indicator_04"/>
+    <Stepper key="ui.inworld_markers" label="5363AEC1" default="0" options="925BE390 A5F43AB9 CA89E7F5" descriptions="7D35A632 802558BF 8D57886A" previews="ui_inworld_markers_01 ui_inworld_markers_02 ui_inworld_markers_03"/>
+    <Stepper key="ui.door_markers" label="25E01563" default="0" options="C75AB6F3 D9D52CF3 F1E1A233" descriptions="BC1FE2F6 C05ABC47 3C06211F" previews="ui_door_markers_01 ui_door_markers_02 ui_door_markers_03"/>
+    <Toggle key="ui.interaction_markers" label="F4E2CEE7" default="on" description="79CA1548" previews="ui_interaction_markers_01"/>
+    <Header label="E40D3A0F"/>
+    <Toggle key="ui.center_dot" label="DFA30A48" default="off" description="0B0C1BD2" previews="ui_persistent_center_dot_01"/>
+    <Toggle key="ui.hit_markers" label="2F6100BA" default="on" description="246490A7"/>
+    <Stepper key="ui.reticle_size" label="8D15A10E" default="0" options="D946BB93 BB633F54" descriptions="C5700105" previews="ui_reticle_size_01 ui_reticle_size_02"/>
+    <Stepper key="ui.reticle_shape" label="AE4E7D6A" default="0" options="22BFA248 BB7BA0BB 77535376 6F443E8D" descriptions="2EC86449 55E5F2CB AC989FC5 8B9CCD5B" previews="ui_reticle_shape_01 ui_reticle_shape_02 ui_reticle_shape_03 ui_reticle_shape_04"/>
+    <Slider key="ui.equipped_reticle" label="01BCCB0C" min="1" max="10" default="10" description="41BD9B6D"/>
+    <Slider key="ui.aiming_reticle" label="E394C997" min="1" max="10" default="10" description="B6AE7515"/>
+    <Toggle key="ui.reticle_messages" label="A4551666" default="on" description="611CDE87" previews="ui_reticle_messages_01"/>
+    <Stepper key="ui.projectile_arc" label="2FFD72C8" default="0" options="7FC6EFCF 733329AE C921E7AE 219C9672" descriptions="BA421255 71714B39 0B001B34 D23F9300" previews="ui_projectile_path_01 ui_projectile_path_02 ui_projectile_path_01 ui_projectile_path_02"/>
+    <Header label="2634705D"/>
+    <Toggle key="ui.weapon_preview" label="62FBF9EA" default="on" description="74E009AC" previews="ui_weapon_preview_01"/>
+    <Toggle key="ui.ammo" label="90C758F9" default="on" description="287C24A7" previews="ui_ammo_01"/>
+    <Toggle key="ui.threat_indicators" label="388ADFE7" default="on" description="F83C1989" previews="ui_threat_indicator_01"/>
+    <Toggle key="ui.damage_regions" label="B9F050BF" default="on" description="1D3644FC" previews="ui_damage_region_highlights_01"/>
+    <Header label="97D78530"/>
+    <Toggle key="ui.ticker_feed" label="8703756E" default="on" description="BD9A00A1"/>
+    <Toggle key="ui.criminal_profile" label="37247DD8" default="on" description="FAC94707" previews="ui_criminal_profile_01"/>
+    <Toggle key="ui.relationship" label="140E6375" default="on" description="C65C396D" previews="ui_relationship_01"/>
+    <Toggle key="ui.help_text" label="58CCE273" default="on" description="445E6A55" previews="ui_help_text_01"/>
+    <Toggle key="ui.reminder_tips" label="92D591F6" default="on" description="4B08A262"/>
+    <Toggle key="ui.objective" label="183E7DB8" default="on" description="BDDF7180" previews="ui_objective_01"/>
+    <Toggle key="ui.mission_update" label="711E763E" default="on" description="CBC70FE2" previews="ui_mission_update_01"/>
+    <Toggle key="ui.phone_notifications" label="B2FD675D" default="on" description="358D6352" previews="ui_phone_notifications_01"/>
+    <Toggle key="ui.area_discovery" label="D08C9662" default="on" description="E0C5279A" previews="ui_area_discovery_01"/>
+    <Toggle key="ui.area_names" label="C49E5784" default="on" description="4F5ADB01" previews="ui_area_street_names_01"/>
+    <Toggle key="ui.street_names" label="37A2C32B" default="on" description="2CC39A7F" previews="ui_area_street_names_01"/>
+    <Header label="64678411"/>
+    <Toggle key="ui.progress_notifications" label="64678411" default="on" description="4567F5DF" previews="ui_progress_notifications_01"/>
+    <Toggle key="ui.progress_weapons" label="64969FCC" default="off" description="71653DC7"/>
+    <Toggle key="ui.progress_vehicles" label="CB70ED8F" default="off" description="E16A276E"/>
+    <Toggle key="ui.progress_animals" label="5AD4D827" default="off" description="461A19A5"/>
+    <Toggle key="ui.progress_collections" label="09D2DD27" default="on" description="A67D8C8C"/>
+    <Toggle key="ui.progress_stunts" label="71C3BE10" default="on" description="0C8D331A"/>
+    <Toggle key="ui.progress_basketball" label="92FFC409" default="on" description="4FE126BC"/>
+    <Toggle key="ui.progress_challenges" label="F0682E57" default="off" description="379EBAD2"/>
+    <Toggle key="ui.progress_map_updates" label="178C8248" default="on" description="2AC65D75"/>
+    <Header label="3F706CF5"/>
+    <Toggle key="ui.player_vitals" label="FC7D2A63" default="on" description="AB94E75C" previews="ui_player_status_01"/>
+    <Toggle key="ui.wanted_stars" label="D6B74F2D" default="on" description="B7DF0EAB" previews="ui_wanted_stars_01"/>
+    <Toggle key="ui.heat_indicators" label="1A4C8C69" default="on" description="B73B919F" previews="ui_heat_indicators_01"/>
+    <Toggle key="ui.money" label="B938586B" default="on" description="F153E0D6" previews="ui_money_01"/>
+    <Toggle key="ui.vehicle_status" label="FA34D305" default="on" description="EB82E135" previews="ui_vehicle_status_01"/>
+    <Header label="D21C6877"/>
+    <Toggle key="ui.inworld_prompts" label="9E471600" default="on" description="071C5A80" previews="ui_inworld_prompts_01"/>
+    <Slider key="ui.prompt_visibility" label="0FEE49E0" min="1" max="10" default="7" description="0C26FE08" previews="ui_prompt_visibility_01"/>
+    <Toggle key="ui.minigame_ui" label="F4371BEB" default="on" description="E485E775" previews="ui_minigame_01"/>
+    <Toggle key="ui.bottom_right_prompts" label="A14A0464" default="on" description="0DAB507F" previews="ui_bottom_right_prompts_01"/>
+    <Toggle key="ui.prompt_pinning" label="BF13BA85" default="on" description="5C93BD4E"/>
+    <Header label="D6156F0A"/>
+    <Toggle key="ui.mini_scoreboard" label="92D9157B" default="on" description="911746CA" previews="ui_mini_scoreboard_01"/>
+    <Toggle key="ui.central_messages" label="CAA2C35D" default="on" description="99C1576F" previews="ui_central_message_01"/>
+    <Toggle key="ui.activity_timers" label="9BE4BE9F" default="on" description="829F8CAA" previews="ui_timer_stats_01"/>
+    <Header label="3290C5DE"/>
+    <Stepper key="ui.distance" label="D1C027C3" default="1" options="87972318 59507A61" descriptions="03DA6078 ED8471B6"/>
+    <Stepper key="ui.weight" label="6A950260" default="1" options="13944D22 13D12272" descriptions="1722B3DD"/>
+    <Stepper key="ui.temperature" label="F5CE254F" default="1" options="B324B5D7 0411300F" descriptions="ECA518CA"/>
+    <Stepper key="ui.clock" label="0688DCD1" default="0" options="E9CE88A5 32803AED" descriptions="FD803CC8"/>
+  </Tab>
+  <Tab label="3AD1F26C"><!-- Camera -->
+    <Header label="5D43E54A"/>
+    <Stepper key="camera.height_foot" label="E73DF2B2" default="1" options="D4F738DF 5C989DF7 9C1CC48D" descriptions="DEA9D476"/>
+    <Slider key="camera.foot_h" label="0A30E279" min="1" max="10" default="5" description="B5E7C9B9"/>
+    <Slider key="camera.foot_v" label="FDD15010" min="1" max="10" default="5" description="09C6EDAA"/>
+    <Header label="3677A33E"/>
+    <Stepper key="camera.height_vehicle" label="64B71B6B" default="1" options="D4F738DF 5C989DF7 9C1CC48D" descriptions="F57C0945"/>
+    <Slider key="camera.driver_h" label="2461A5DE" min="1" max="10" default="10" description="08C35FB9"/>
+    <Slider key="camera.driver_v" label="EB8C0011" min="1" max="10" default="10" description="441E2581"/>
+    <Slider key="camera.driver_delay" label="6E222546" min="0" max="10" default="0" description="8052A94C"/>
+    <Slider key="camera.passenger_h" label="D38FE831" min="1" max="10" default="4" description="9D781627"/>
+    <Slider key="camera.passenger_v" label="2C1EECAB" min="1" max="10" default="4" description="A28C86AB"/>
+    <Slider key="camera.passenger_delay" label="13644491" min="0" max="10" default="10" description="01B34FFC"/>
+    <Header label="3183D522"/>
+    <Toggle key="camera.preferences" label="238F7BD3" default="on" description="B1CA184F"/>
+    <Toggle key="camera.weapon_sway" label="9EA29A93" default="on" description="A45C1DF8"/>
+    <Toggle key="camera.shake" label="A5D89052" default="on" description="348B14C3"/>
+    <Slider key="camera.bob" label="1FC17713" min="0" max="10" default="10" description="E3511ED1"/>
+    <Stepper key="camera.phone_display" label="DBCD3718" default="0" options="0B150028 CC61D8CC" descriptions="F8325EEB"/>
+    <Header label="BFC95CFE"/>
+    <Slider key="camera.aircraft_h" label="1024C43F" min="1" max="10" default="5" description="D7E0A167"/>
+    <Slider key="camera.aircraft_v" label="31B48413" min="1" max="10" default="5" description="051B1C0D"/>
+    <Toggle key="camera.follow_roll" label="541A0B45" default="on" description="3A516343"/>
+    <Slider key="camera.follow_roll_speed" label="0A5C3FF2" min="1" max="10" default="5" description="3C5D2FA0"/>
+    <Slider key="camera.roll_deadzone" label="88689087" min="1" max="10" default="10" description="35FCECDD"/>
+    <Header label="63704A32"/>
+    <Slider key="camera.underwater_h" label="45207884" min="1" max="10" default="2" description="1C784397"/>
+    <Slider key="camera.underwater_v" label="2E70A844" min="1" max="10" default="2" description="923990E1"/>
+    <Header label="43C3A616"/>
+    <Slider key="camera.kill_shot" label="2411444C" min="1" max="5" default="3" description="A6AAF2D6"/>
+    <Slider key="camera.vehicle_crash" label="F50C6DEF" min="1" max="5" default="3" description="D8FFD498"/>
+    <Toggle key="camera.idle" label="CA423C70" default="on" description="35D7B4AB"/>
+  </Tab>
+  <Tab label="4F40A50D"><!-- Audio -->
+    <Header label="7D88E53C"/>
+    <Toggle key="audio.mono" label="5E28960E" default="off" description="E631FCB9"/>
+    <Toggle key="audio.tinnitus_reduction" label="20316FC9" default="off" description="854FD7CC"/>
+    <Stepper key="audio.gps_voice" label="DD100D29" default="3" options="4A37B85F 35755DAA 4E858D78 A81C5DE6" descriptions="E7839B69"/>
+    <Toggle key="audio.mute_licensed_music" label="D1898648" default="off" description="11DDB8A6"/>
+    <Stepper key="audio.vehicle_radio" label="CC300BF3" default="0" options="5732AB40 22B611A8 BF020A48" descriptions="4DCDD0F3 BBB5BD5C 453090C6"/>
+    <Header label="B9166CAC"/>
+    <Slider key="audio.master" label="ADC349EB" min="0" max="10" default="10" description="A2DD276B"/>
+    <Slider key="audio.sfx" label="1BDEF95D" min="0" max="10" default="10" description="E0A27CF7"/>
+    <Slider key="audio.ui" label="77E4101E" min="0" max="10" default="10" description="FC32721F"/>
+    <Slider key="audio.dialogue" label="A056F126" min="0" max="10" default="10" description="AE795ADF"/>
+    <Slider key="audio.music" label="32F2B46A" min="0" max="10" default="10" description="AE1425C8"/>
+    <Slider key="audio.media" label="3086E5D4" min="0" max="10" default="10" description="F2B82D62"/>
+    <Header label="1DED3633"/>
+    <Toggle key="audio.screen_narration" label="F6FF7AF1" default="off" description="092F4820"/>
+    <Toggle key="audio.audio_descriptions" label="D3158675" default="off" description="3DBAD8D3"/>
+  </Tab>
+  <Tab label="0BBBBCB8"><!-- Account -->
+    <Header label="EAF71F78"/>
+    <Action label="064FDFAC" description="B374AA9A"/>
+    <Action label="ACBB87F6" description="927231DA"/>
+    <Toggle key="account.gta_plus_boosts" label="F93CB9AE" default="off" description="8BF40C69" locked="true"/>
+    <Action label="574BE699" description="CDC3CA4E"/>
+    <Header label="AE19AEAB"/>
+    <Action key="account.health_warning" label="6275D1CF"/>
+    <Action key="account.copyright" label="BB00ACF4"/>
+    <Action label="F8995FD3"/>
+    <Action label="0D21B294"/>
+    <Action label="24FE2E2C"/>
+  </Tab>
+</SettingsCatalog>
